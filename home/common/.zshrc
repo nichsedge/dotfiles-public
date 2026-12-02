@@ -106,7 +106,7 @@ export PATH
 # ==============================================================================
 # System Maintenance
 if [[ "$IS_TERMUX" == true ]] && command -v pkg >/dev/null 2>&1; then
-  alias up="pkg update && pkg upgrade -y"
+  alias up='pkg upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"'
   alias clean="pkg clean"
 elif command -v dnf >/dev/null 2>&1; then
   alias up="sudo dnf upgrade -y && flatpak update -y && update-antigravity update"
