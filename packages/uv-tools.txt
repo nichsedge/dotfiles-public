@@ -1,5 +1,6 @@
 browser-use
 git-filter-repo
+google-agents-cli
 graphifyy
 rendercv
 snsr
