@@ -105,14 +105,29 @@ export PATH
 # Aliases
 # ==============================================================================
 # System Maintenance
+# `up`: OS packages + every installed AI CLI (skips absent tools, keeps going on failure)
+up() {
+  local rc=0
+  if [[ "$IS_TERMUX" == true ]] && command -v pkg >/dev/null 2>&1; then
+    pkg upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" || rc=1
+  elif command -v dnf >/dev/null 2>&1; then
+    sudo dnf upgrade -y && flatpak update -y && update-antigravity update || rc=1
+  elif command -v brew >/dev/null 2>&1; then
+    brew update && brew upgrade || rc=1
+  fi
+  command -v pi >/dev/null 2>&1 && { pi update --all || rc=1; }
+  command -v hermes >/dev/null 2>&1 && { hermes update || rc=1; }
+  command -v claude >/dev/null 2>&1 && { claude update || rc=1; }
+  command -v codex >/dev/null 2>&1 && { codex update || rc=1; }
+  command -v opencode >/dev/null 2>&1 && { opencode update || rc=1; }
+  # agy/antigravity: covered by update-antigravity (Fedora branch above)
+  return $rc
+}
 if [[ "$IS_TERMUX" == true ]] && command -v pkg >/dev/null 2>&1; then
-  alias up='pkg upgrade -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold"'
   alias clean="pkg clean"
 elif command -v dnf >/dev/null 2>&1; then
-  alias up="sudo dnf upgrade -y && flatpak update -y && update-antigravity update"
   alias clean="sudo dnf autoremove -y && sudo dnf clean all"
 elif command -v brew >/dev/null 2>&1; then
-  alias up="brew update && brew upgrade"
   alias clean="brew cleanup -s"
 fi
 alias ports="ss -tulpn 2>/dev/null || netstat -tlpn 2>/dev/null || echo 'ports inspection requires elevated net privileges'"
