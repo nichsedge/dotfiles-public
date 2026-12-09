@@ -6,6 +6,9 @@ browser-use v0.13.10
 - bu
 git-filter-repo v2.47.0
 - git-filter-repo
+google-agents-cli v1.17.0
+- agents-cli
+- google-agents-cli
 graphifyy v0.9.90
 - graphify
 - graphify-mcp
