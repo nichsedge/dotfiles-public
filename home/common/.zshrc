@@ -324,6 +324,7 @@ agy() {
 }
 alias agy-yolo="agy yolo"
 alias agyy="agy yolo"
+alias oc="opencode"
 
 # Local Shell Overrides
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
